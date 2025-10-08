@@ -4,7 +4,12 @@ import (
 	"fmt"
 )
 
-func swap[T any](a, b T) {}
+func swap[T any](a, b *T) {
+	if a == nil || b == nil {
+		panic("swap: nil pointer argument")
+	}
+	*a, *b = *b, *a
+}
 
 func main() {
 	a := 10
